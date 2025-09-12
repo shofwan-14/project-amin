@@ -12,27 +12,56 @@ function Forms() {
   const [selectedProgram, setSelectedProgram] = useState("")
 
   const handlePortofolioChange = (e) => {
-    const value = e.target.value
-    setSelectedPortofolio(value)
+  const value = e.target.value
+  setSelectedPortofolio(value)
 
-    if (value === "infra") {
+  if (value === "infra") {
+    setProgramList([
+      "OSP",
+      "OSP Granular",
+      "PT 2",
+      "WIFI",
+      "Feeder Branching",
+      "HEM",
+      "QE Akses Project",
+      "Node B",
+      "Relok Utilitas",
+      "Migrasi",
+      "Project SPBU",
+      "Node B OLO",
+      "FTM",
+      "Konstruksi Eksternal",
+    ])
+  } else if (value === "software") {
+    setProgramList([
+      "IOAN",
+      "MS SPBU",
+      "Service Node",
+      "QE Recovery",
+      "Relok Alpro",
+      "QE Akses",
+      "QE OLO",
+      "MS Eksternal",
+      "MS Anper",
+    ])
+  } else if (value === "jaringan") {
+    setProgramList([
+      "Provisioning",
+      "Provisioning HSI",
+      "Provisioning EBIS",
+      "Provisioning WIBS",
+      "Provisioning Eksternal",
+    ])
+  } else if (value === "keamanan") {
       setProgramList([
-        "OSP",
-        "OSP Granular",
-        "PT 2",
-        "WIFI",
-        "Feeder Branching",
-        "HEM",
-        "QE Akses Project",
-        "Node B",
-        "Relok Utilitas",
-        "Migrasi",
-        "Project SPBU",
-        "Node B OLO",
-        "FTM",
-        "Konstruksi Eksternal",
+        "SDI",
+        "Inventory Solution",
+        "Survey & Due Diligence",
+        "Training & Certification",
+        "NW Surveilance Solution",
+        "Warehouse Service",
       ])
-    } else {
+      } else {
       setProgramList([])
     }
   }
@@ -93,10 +122,17 @@ function Forms() {
           ))}
         </Select>
         </Label>
-         <Label className="mt-4">
-          Eksekutor Project
-          <Input className="mt-1" placeholder="Jane Doe" />
-        </Label>
+         {/* Dropdown Eksekutor Project */}
+      <Label className="mt-4">
+        <span>Eksekutor Project</span>
+        <Select
+          className="mt-1"
+        >
+          <option value="">Pilih Eksekutor Project</option>
+          <option value="TA">Swakelola</option>
+          <option value="mitra">Kemitraan</option>
+        </Select>
+      </Label>
          <Label className="mt-4">
           Waspang
           <Input className="mt-1" placeholder="Jane Doe" />
